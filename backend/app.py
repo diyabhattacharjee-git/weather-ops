@@ -16,13 +16,11 @@ load_dotenv()
 def create_app():
     app = Flask(__name__)
 
-    # Allow requests from the React frontend (any origin, for local dev)
-    # In production, you'll restrict this to your actual frontend domain
-    CORS(app)
+    # In production, only allow the deployed frontend's origin
+    frontend_origin = os.getenv("FRONTEND_ORIGIN", "*")
+    CORS(app, origins=[frontend_origin])
 
-    # Register our weather routes
     app.register_blueprint(weather_bp)
-
     return app
 
 

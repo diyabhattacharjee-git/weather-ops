@@ -19,6 +19,9 @@ services:
     container_name: weatherops-frontend
     ports:
       - "8080:80"
+    environment:
+      - BACKEND_URL=http://backend:5000
+      - BACKEND_HOST=backend
     depends_on:
       - backend
     restart: unless-stopped
